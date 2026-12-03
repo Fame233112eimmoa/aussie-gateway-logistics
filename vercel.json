@@ -1,0 +1,8 @@
+{
+  "rewrites": [
+    {
+      "source": "/__/auth/:path*",
+      "destination": "https://aussie-gateway-logistics.firebaseapp.com/__/auth/:path*"
+    }
+  ]
+}

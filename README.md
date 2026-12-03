@@ -191,6 +191,8 @@ New sites usually start appearing in search results within a few days to a few w
 
 **Google sign-in on the live site.** Add `www.aussiegatewaylogistics.com` and `aussiegatewaylogistics.com` under Firebase Console > Authentication > Settings > Authorised domains.
 
+On `www.aussiegatewaylogistics.com` the site uses its own domain as Firebase's `authDomain` (see `js/firebase-config.js`). `vercel.json` forwards `/__/auth/*` to `aussie-gateway-logistics.firebaseapp.com`. This stops the Google popup from hanging in Safari, iOS and Brave. It relies on `https://www.aussiegatewaylogistics.com/__/auth/handler` being listed under **Authorised redirect URIs** on the OAuth web client in Google Cloud Console > APIs & Services > Credentials. Other hosts, including localhost, use the default Firebase domain.
+
 ## Troubleshooting
 
 | What you see | What to do |
