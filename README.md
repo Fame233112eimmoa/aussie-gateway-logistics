@@ -172,28 +172,24 @@ To publish changes later, just run `firebase deploy` again.
 The site already includes what Google needs:
 
 - a title and description on each public page
-- `robots.txt`, which keeps `/admin/` out of search
-- `sitemap.xml`, listing the public pages
+- `robots.txt`, which keeps the admin, account, login, sign-up and tracking-result pages out of search
+- `sitemap.xml`, listing the homepage
 - business details (name, logo, phone, email, Sydney location) as structured data on the homepage
 - share previews (`images/og-image.jpg`) and app icons
-- `noindex` on private pages (tracking results, My Shipments, admin, 404)
+- `noindex` on private pages (tracking results, My Shipments, login, sign-up, admin, 404)
 
 After you deploy:
 
-1. Open [Google Search Console](https://search.google.com/search-console) and add the property `https://aussie-gateway-logistics.web.app` using the **URL prefix** option.
+1. Open [Google Search Console](https://search.google.com/search-console) and add the property `https://www.aussiegatewaylogistics.com` using the **URL prefix** option (or a **Domain** property for `aussiegatewaylogistics.com`, verified with a DNS record).
 2. To verify ownership, choose the **HTML tag** method. Paste the `<meta name="google-site-verification" ...>` tag into the `<head>` of `index.html`, then deploy again.
 3. Under **Sitemaps**, submit `sitemap.xml`.
 4. Under **URL inspection**, enter the homepage address and click **Request indexing**.
 
 New sites usually start appearing in search results within a few days to a few weeks.
 
-**Custom domain.** If you connect your own domain (for example `aussiegatewaylogistics.com.au`), replace `https://aussie-gateway-logistics.web.app` with it in the following files:
+**Domain.** The site is hosted on Vercel at `https://www.aussiegatewaylogistics.com`. That address is used in `index.html`, `login.html` and `signup.html` (canonical, `og:` and structured-data tags), and in `robots.txt` and `sitemap.xml`. If the domain changes, update it in all of those. Leave `authDomain` in `js/firebase-config.js` as `aussie-gateway-logistics.firebaseapp.com`.
 
-- `index.html`, `login.html` and `signup.html` (canonical, `og:` and structured-data tags)
-- `robots.txt`
-- `sitemap.xml`
-
-Then add the new domain in Search Console.
+**Google sign-in on the live site.** Add `www.aussiegatewaylogistics.com` and `aussiegatewaylogistics.com` under Firebase Console > Authentication > Settings > Authorised domains.
 
 ## Troubleshooting
 

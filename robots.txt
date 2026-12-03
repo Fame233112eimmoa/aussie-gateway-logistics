@@ -1,5 +1,9 @@
 User-agent: *
 Allow: /
 Disallow: /admin/
+Disallow: /dashboard.html
+Disallow: /login.html
+Disallow: /signup.html
+Disallow: /track.html
 
-Sitemap: https://aussie-gateway-logistics.web.app/sitemap.xml
+Sitemap: https://www.aussiegatewaylogistics.com/sitemap.xml
