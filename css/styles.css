@@ -664,6 +664,9 @@ button {
   font-weight: 500;
   letter-spacing: 0.01em;
   text-transform: uppercase;
+  /* Dark text even inside the white-text photo hero. */
+  color: var(--color-text);
+  caret-color: var(--color-accent);
 }
 
 .track-form input::placeholder {
