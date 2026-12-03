@@ -3,7 +3,7 @@
  * Brand details and contact information come from config.js.
  */
 import { BRAND } from './config.js';
-import { icon, logoMark } from './icons.js';
+import { icon, logoMark, whatsappMark } from './icons.js';
 import { escapeHtml } from './utils.js';
 import { onUserChange, logOut } from './auth.js';
 import { toast } from './ui.js';
@@ -54,7 +54,7 @@ function footerHtml() {
         <div class="footer-brand">
           ${logoHtml()}
           <p class="footer-tagline">${escapeHtml(BRAND.tagline)}</p>
-          <p class="footer-small">Australian-owned parcel and freight delivery. Eight hubs nationally and partner gateways overseas.</p>
+          <p class="footer-small">Australian-based parcel and freight delivery, with eight hubs nationally and branches around the world.</p>
         </div>
         <div>
           <h2 class="footer-heading">Tracking</h2>
@@ -68,7 +68,7 @@ function footerHtml() {
         <div>
           <h2 class="footer-heading">Contact</h2>
           <ul class="footer-contact">
-            <li><a href="${escapeHtml(BRAND.whatsappUrl)}" target="_blank" rel="noopener">WhatsApp ${escapeHtml(BRAND.phone)}</a></li>
+            <li><a href="${escapeHtml(BRAND.whatsappUrl)}" target="_blank" rel="noopener" class="footer-wa">${whatsappMark(18)}WhatsApp ${escapeHtml(BRAND.phone)}</a></li>
             <li><a href="mailto:${escapeHtml(BRAND.supportEmail)}">${escapeHtml(BRAND.supportEmail)}</a></li>
             <li>${escapeHtml(BRAND.supportHours)}</li>
           </ul>

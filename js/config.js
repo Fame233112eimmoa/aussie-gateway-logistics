@@ -16,7 +16,7 @@ export const BRAND = {
   legalName: 'Aussie Gateway Logistics Pty Ltd',
   wordmark: 'Aussie Gateway',
   wordmarkSub: 'Logistics',
-  tagline: 'Sydney-based. Delivering worldwide.',
+  tagline: 'Australian based. Branches worldwide.',
 
   // Placeholder: replace with the registered ABN.
   abn: '00 000 000 000',

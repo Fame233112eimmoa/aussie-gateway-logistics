@@ -4,6 +4,7 @@
 import { initSiteLayout } from './layout.js';
 import { bindTrackForm, hydrateIcons } from './ui.js';
 import { BRAND } from './config.js';
+import { whatsappMark } from './icons.js';
 
 /** Point the contact button at our WhatsApp chat (config.js). */
 function bindServiceActions() {
@@ -11,7 +12,7 @@ function bindServiceActions() {
   chat.href = BRAND.whatsappUrl;
   chat.target = '_blank';
   chat.rel = 'noopener';
-  chat.textContent = 'Message us on WhatsApp';
+  chat.innerHTML = `${whatsappMark(20)}Message us on WhatsApp`;
 }
 
 initSiteLayout();
