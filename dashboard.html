@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>My Shipments | Aussie Gateway Logistics</title>
+  <meta name="theme-color" content="#FFFFFF">
+  <meta name="robots" content="noindex">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="images/favicon-48.png" type="image/png" sizes="48x48">
+  <link rel="apple-touch-icon" href="images/apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+  <script type="module" src="js/dashboard.js"></script>
+</head>
+<body data-page="dashboard">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header id="site-header" class="site-header"></header>
+
+  <main id="main" class="page-top">
+    <div class="container">
+      <div class="dash-head">
+        <div>
+          <h1 id="greeting"><span class="skeleton sk-title" style="width: 280px; height: 40px"></span></h1>
+          <p id="history-summary">&nbsp;</p>
+        </div>
+        <div>
+          <form class="track-form track-form-compact" id="dash-track-form" novalidate>
+            <span class="track-form-icon" data-icon="search"></span>
+            <label for="dash-track-input" class="visually-hidden">Tracking number</label>
+            <input id="dash-track-input" name="trackingId" type="text" autocomplete="off" autocapitalize="characters"
+              spellcheck="false" maxlength="24" placeholder="Track a shipment">
+            <button type="submit" class="btn btn-primary">Track</button>
+          </form>
+          <p class="track-form-error" role="alert"></p>
+        </div>
+      </div>
+
+      <div class="section-label">
+        <h2>Recently tracked</h2>
+      </div>
+
+      <div id="history-root" aria-live="polite" aria-busy="true">
+        <ul class="shipment-grid">
+          <li class="card shipment-tile"><span class="skeleton sk-line" style="width: 60%"></span><span class="skeleton sk-badge"></span><span class="skeleton sk-line" style="width: 80%"></span><span class="skeleton sk-line" style="width: 100%; margin-top: 16px"></span></li>
+          <li class="card shipment-tile"><span class="skeleton sk-line" style="width: 60%"></span><span class="skeleton sk-badge"></span><span class="skeleton sk-line" style="width: 80%"></span><span class="skeleton sk-line" style="width: 100%; margin-top: 16px"></span></li>
+          <li class="card shipment-tile"><span class="skeleton sk-line" style="width: 60%"></span><span class="skeleton sk-badge"></span><span class="skeleton sk-line" style="width: 80%"></span><span class="skeleton sk-line" style="width: 100%; margin-top: 16px"></span></li>
+        </ul>
+      </div>
+    </div>
+  </main>
+
+  <footer id="site-footer" class="site-footer"></footer>
+</body>
+</html>

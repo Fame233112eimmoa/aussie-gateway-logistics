@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Staff sign in | Aussie Gateway Logistics</title>
+  <meta name="theme-color" content="#FFFFFF">
+  <meta name="robots" content="noindex, nofollow">
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="../images/apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/styles.css">
+  <link rel="stylesheet" href="../css/admin.css">
+  <script type="module" src="../js/admin.js"></script>
+</head>
+<body data-page="admin-login" class="admin-login-body">
+  <main id="main" class="admin-login">
+    <div class="admin-login-brand" data-logo></div>
+
+    <div class="card auth-card">
+      <span class="admin-tag"><span data-icon="shield" data-icon-size="14"></span>Staff only</span>
+      <h1 style="margin-top: 16px">Admin sign in</h1>
+      <p class="auth-sub">Sign in with your AGL staff account to manage shipments.</p>
+
+      <form id="admin-login-form" class="auth-form" novalidate>
+        <div id="auth-alert" class="form-alert" role="alert" hidden></div>
+        <div class="field">
+          <label class="field-label" for="admin-email">Email</label>
+          <input class="input" id="admin-email" name="email" type="email" autocomplete="username" required>
+        </div>
+        <div class="field">
+          <label class="field-label" for="admin-password">Password</label>
+          <div class="password-field">
+            <input class="input" id="admin-password" name="password" type="password" autocomplete="current-password" required>
+            <button type="button" class="password-toggle" aria-label="Show password"></button>
+          </div>
+        </div>
+        <button type="submit" class="btn btn-primary btn-lg btn-block">Sign in</button>
+      </form>
+    </div>
+
+    <a class="back-link" href="../index.html"><span data-icon="arrowLeft" data-icon-size="16"></span>Back to tracking site</a>
+  </main>
+</body>
+</html>

@@ -1,0 +1,67 @@
+rules_version = '2';
+
+// Firestore security rules for Aussie Gateway Logistics.
+//
+// - Public tracking: anyone can read ONE shipment (by tracking ID) and
+//   its updates, but nobody except admins can list all shipments.
+// - Admins (a document at /admins/{uid} with role "admin") manage
+//   shipments and updates.
+// - Customers can only read and write their own profile and history.
+// - The admins collection can never be written from the website.
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isAdmin() {
+      return isSignedIn()
+        && exists(/databases/$(database)/documents/admins/$(request.auth.uid))
+        && get(/databases/$(database)/documents/admins/$(request.auth.uid)).data.role == 'admin';
+    }
+
+    function isOwner(uid) {
+      return isSignedIn() && request.auth.uid == uid;
+    }
+
+    // ---------------------------------------------------------------
+    // Shipments
+    // ---------------------------------------------------------------
+    match /shipments/{trackingId} {
+      // Anyone with the tracking ID can view that one shipment.
+      allow get: if true;
+      // Listing or querying the whole collection is admin-only.
+      allow list: if isAdmin();
+      allow create, update, delete: if isAdmin();
+
+      // Scan history for a shipment. Reading it requires knowing the
+      // tracking ID, because the path includes it.
+      match /updates/{updateId} {
+        allow read: if true;
+        allow create, update, delete: if isAdmin();
+      }
+    }
+
+    // ---------------------------------------------------------------
+    // Customer profiles and tracking history
+    // ---------------------------------------------------------------
+    match /users/{uid} {
+      allow read, write: if isOwner(uid);
+
+      match /history/{trackingId} {
+        allow read, write: if isOwner(uid);
+      }
+    }
+
+    // ---------------------------------------------------------------
+    // Admins: read your own document only (for the admin login check).
+    // Add or remove admins in the Firebase console, never from the site.
+    // ---------------------------------------------------------------
+    match /admins/{uid} {
+      allow get: if isOwner(uid);
+      allow list, create, update, delete: if false;
+    }
+  }
+}

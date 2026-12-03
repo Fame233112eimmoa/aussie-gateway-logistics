@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Admin | Aussie Gateway Logistics</title>
+  <meta name="theme-color" content="#FFFFFF">
+  <meta name="robots" content="noindex, nofollow">
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="../images/apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/styles.css">
+  <link rel="stylesheet" href="../css/admin.css">
+  <script type="module" src="../js/admin.js"></script>
+</head>
+<body data-page="admin" class="admin-body">
+  <!-- Shown until the admin check passes -->
+  <div class="admin-gate" id="admin-gate" aria-live="polite">
+    <div data-logo></div>
+    <div class="admin-gate-lines" aria-hidden="true">
+      <span class="skeleton sk-line" style="width: 180px"></span>
+      <span class="skeleton sk-line" style="width: 120px"></span>
+    </div>
+    <p class="visually-hidden">Checking your access</p>
+  </div>
+
+  <div class="admin-shell" id="admin-shell" hidden>
+    <!-- Sidebar -->
+    <aside class="sidebar" id="sidebar" aria-label="Admin navigation">
+      <div class="sidebar-head">
+        <div data-logo></div>
+        <button type="button" class="btn-icon sidebar-close" id="sidebar-close" aria-label="Close menu"><span data-icon="x"></span></button>
+      </div>
+      <nav class="sidebar-nav">
+        <a href="#overview" data-nav="overview"><span data-icon="grid"></span>Overview</a>
+        <a href="#create" data-nav="create"><span data-icon="plus"></span>Create Shipment</a>
+        <a href="#shipments" data-nav="shipments"><span data-icon="list"></span>All Shipments</a>
+      </nav>
+      <div class="sidebar-foot">
+        <a class="sidebar-link" href="../index.html" target="_blank" rel="noopener"><span data-icon="externalLink"></span>View tracking site</a>
+        <div class="sidebar-user">
+          <span class="avatar" id="admin-avatar" aria-hidden="true"></span>
+          <span class="sidebar-user-text">
+            <span class="sidebar-user-role">Administrator</span>
+            <span class="sidebar-user-email" id="admin-email"></span>
+          </span>
+        </div>
+        <button type="button" class="sidebar-link" id="logout-btn"><span data-icon="logOut"></span>Log out</button>
+      </div>
+    </aside>
+    <div class="sidebar-overlay" id="sidebar-overlay"></div>
+
+    <!-- Main area -->
+    <div class="admin-main">
+      <header class="admin-topbar">
+        <button type="button" class="btn-icon menu-btn" id="menu-btn" aria-label="Open menu" aria-controls="sidebar" aria-expanded="false"><span data-icon="menu"></span></button>
+        <h1 class="topbar-title" id="view-title">Overview</h1>
+<a class="btn btn-primary btn-sm" id="create-btn" href="#create"><span data-icon="plus" data-icon-size="16"></span>Create shipment</a>
+      </header>
+
+      <div class="admin-content" id="main">
+        <!-- Overview -->
+        <section data-view="overview" aria-labelledby="view-title">
+          <div class="stat-grid" id="stat-grid">
+            <div class="card stat-card"><span class="stat-label">Total shipments</span><span class="stat-value" data-stat="total"><span class="skeleton sk-title" style="width: 60px"></span></span><span class="stat-sub" data-stat-sub="total">&nbsp;</span></div>
+            <div class="card stat-card"><span class="stat-label">In Transit</span><span class="stat-value" data-stat="transit"><span class="skeleton sk-title" style="width: 60px"></span></span><span class="stat-sub">Picked up, moving or at a facility</span></div>
+            <div class="card stat-card"><span class="stat-label">Out for Delivery</span><span class="stat-value" data-stat="out"><span class="skeleton sk-title" style="width: 60px"></span></span><span class="stat-sub">With a driver now</span></div>
+            <div class="card stat-card"><span class="stat-label">Delivered</span><span class="stat-value" data-stat="delivered"><span class="skeleton sk-title" style="width: 60px"></span></span><span class="stat-sub">All time</span></div>
+          </div>
+
+          <div class="card overview-recent">
+            <div class="card-head card-head-pad">
+              <h2 class="card-title">Recently updated</h2>
+              <a class="text-link" href="#shipments">View all</a>
+            </div>
+            <ul class="recent-list" id="recent-list">
+              <li class="recent-row"><span class="skeleton sk-line" style="width: 70%"></span></li>
+              <li class="recent-row"><span class="skeleton sk-line" style="width: 55%"></span></li>
+              <li class="recent-row"><span class="skeleton sk-line" style="width: 62%"></span></li>
+            </ul>
+          </div>
+        </section>
+
+        <!-- Create Shipment -->
+        <section data-view="create" hidden>
+          <form id="create-form" class="card form-card" novalidate>
+            <div id="create-fields"></div>
+            <div class="form-footer">
+              <div id="create-alert" class="form-alert" role="alert" hidden></div>
+              <div class="form-footer-actions">
+                <button type="reset" class="btn btn-ghost">Clear form</button>
+                <button type="submit" class="btn btn-primary btn-lg">Create shipment</button>
+              </div>
+            </div>
+          </form>
+        </section>
+
+        <!-- All Shipments -->
+        <section data-view="shipments" hidden>
+          <div class="table-toolbar">
+            <div class="search-field">
+              <span data-icon="search"></span>
+              <label for="filter-search" class="visually-hidden">Search shipments</label>
+              <input class="input" id="filter-search" type="search" placeholder="Search ID, name, suburb or description" autocomplete="off">
+            </div>
+            <div class="filter-row">
+              <label for="filter-status" class="visually-hidden">Filter by status</label>
+              <select class="select" id="filter-status"><option value="">All statuses</option></select>
+              <label for="filter-state" class="visually-hidden">Filter by destination</label>
+              <select class="select" id="filter-state"><option value="">All destinations</option></select>
+            </div>
+          </div>
+          <p class="table-count" id="table-count" aria-live="polite"></p>
+          <div class="card table-card">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th scope="col">Tracking number</th>
+                  <th scope="col">Receiver</th>
+                  <th scope="col">Destination</th>
+                  <th scope="col">Status</th>
+                  <th scope="col">Last updated</th>
+                  <th scope="col"><span class="visually-hidden">Open</span></th>
+                </tr>
+              </thead>
+              <tbody id="shipments-body"></tbody>
+            </table>
+            <div class="table-empty" id="table-empty" hidden></div>
+          </div>
+        </section>
+      </div>
+    </div>
+  </div>
+
+  <!-- Shipment detail panel -->
+  <dialog class="drawer" id="detail-drawer" aria-labelledby="drawer-id"></dialog>
+
+  <!-- Created successfully -->
+  <dialog class="dialog" id="success-dialog" aria-labelledby="success-title">
+    <div class="dialog-body success-body">
+      <span class="success-icon"><span data-icon="check" data-icon-size="24"></span></span>
+      <h2 class="dialog-title" id="success-title">Shipment created</h2>
+      <p class="dialog-text">Share this tracking number with the sender and receiver.</p>
+      <div class="success-id">
+        <span class="tracking-number" id="success-id"></span>
+        <button type="button" class="btn-icon" id="success-copy" aria-label="Copy tracking number"></button>
+      </div>
+    </div>
+    <div class="dialog-actions dialog-actions-stack">
+      <button type="button" class="btn btn-ghost" data-close-dialog>Done</button>
+      <button type="button" class="btn btn-secondary" id="success-open">Open shipment</button>
+      <a class="btn btn-primary" id="success-track-link" href="#" target="_blank" rel="noopener">View tracking page<span data-icon="externalLink" data-icon-size="16"></span></a>
+    </div>
+  </dialog>
+
+  <!-- Edit shipment details -->
+  <dialog class="dialog dialog-lg" id="edit-dialog" aria-labelledby="edit-title">
+    <form id="edit-form" novalidate>
+      <div class="dialog-head">
+        <h2 class="dialog-title" id="edit-title">Edit shipment</h2>
+        <button type="button" class="btn-icon" data-close-dialog aria-label="Close"><span data-icon="x"></span></button>
+      </div>
+      <div class="dialog-scroll" id="edit-fields"></div>
+      <div class="dialog-actions">
+        <div id="edit-alert" class="form-alert" role="alert" hidden></div>
+        <button type="button" class="btn btn-secondary" data-close-dialog>Cancel</button>
+        <button type="submit" class="btn btn-primary">Save changes</button>
+      </div>
+    </form>
+  </dialog>
+</body>
+</html>

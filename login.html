@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Log in | Aussie Gateway Logistics</title>
+  <meta name="theme-color" content="#FFFFFF">
+  <meta name="description" content="Log in to see every shipment you have tracked with Aussie Gateway Logistics in one place.">
+  <link rel="canonical" href="https://aussie-gateway-logistics.web.app/login.html">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Aussie Gateway Logistics">
+  <meta property="og:locale" content="en_AU">
+  <meta property="og:title" content="Log in | Aussie Gateway Logistics">
+  <meta property="og:description" content="Log in to see every shipment you have tracked with Aussie Gateway Logistics in one place.">
+  <meta property="og:url" content="https://aussie-gateway-logistics.web.app/login.html">
+  <meta property="og:image" content="https://aussie-gateway-logistics.web.app/images/og-image.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="images/favicon-48.png" type="image/png" sizes="48x48">
+  <link rel="apple-touch-icon" href="images/apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+  <script type="module" src="js/auth-page.js"></script>
+</head>
+<body data-page="login">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header id="site-header" class="site-header"></header>
+
+  <main id="main" class="auth-main">
+    <div class="card auth-card">
+      <!-- Log in -->
+      <div id="login-view">
+        <h1>Log in</h1>
+        <p class="auth-sub">Keep track of every shipment you follow in one place.</p>
+
+        <button type="button" class="btn btn-google btn-block" id="google-btn" style="margin-top: 24px">
+          <span data-google-mark></span>Continue with Google
+        </button>
+
+        <div class="auth-divider">or</div>
+
+        <div id="auth-alert" class="form-alert" role="alert" hidden></div>
+
+        <form id="login-form" class="auth-form" novalidate>
+          <div class="field">
+            <label class="field-label" for="login-email">Email</label>
+            <input class="input" id="login-email" name="email" type="email" autocomplete="email" required>
+          </div>
+          <div class="field">
+            <div class="field-row">
+              <label class="field-label" for="login-password">Password</label>
+              <a href="#" class="text-link-quiet" id="forgot-link">Forgot password?</a>
+            </div>
+            <div class="password-field">
+              <input class="input" id="login-password" name="password" type="password" autocomplete="current-password" required>
+              <button type="button" class="password-toggle" aria-label="Show password"></button>
+            </div>
+          </div>
+          <button type="submit" class="btn btn-primary btn-lg btn-block">Log in</button>
+        </form>
+
+        <p class="auth-footer">New to AGL? <a class="text-link" id="signup-link" href="signup.html">Create an account</a></p>
+      </div>
+
+      <!-- Password reset -->
+      <div id="reset-view" hidden>
+        <h1>Reset your password</h1>
+        <p class="auth-sub">Enter your account email and we&rsquo;ll send you a link to set a new password.</p>
+
+        <form id="reset-form" class="auth-form" novalidate>
+          <div id="reset-alert" class="form-alert" role="alert" hidden></div>
+          <div class="field">
+            <label class="field-label" for="reset-email">Email</label>
+            <input class="input" id="reset-email" name="email" type="email" autocomplete="email" required>
+          </div>
+          <button type="submit" class="btn btn-primary btn-lg btn-block">Send reset link</button>
+        </form>
+
+        <p class="auth-footer"><button type="button" class="text-link-quiet" id="back-to-login">Back to log in</button></p>
+      </div>
+    </div>
+  </main>
+
+  <footer id="site-footer" class="site-footer"></footer>
+</body>
+</html>

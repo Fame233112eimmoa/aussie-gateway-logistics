@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Create an account | Aussie Gateway Logistics</title>
+  <meta name="theme-color" content="#FFFFFF">
+  <meta name="description" content="Create a free Aussie Gateway Logistics account to save the shipments you track and follow them in one place.">
+  <link rel="canonical" href="https://aussie-gateway-logistics.web.app/signup.html">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Aussie Gateway Logistics">
+  <meta property="og:locale" content="en_AU">
+  <meta property="og:title" content="Create an account | Aussie Gateway Logistics">
+  <meta property="og:description" content="Create a free Aussie Gateway Logistics account to save the shipments you track and follow them in one place.">
+  <meta property="og:url" content="https://aussie-gateway-logistics.web.app/signup.html">
+  <meta property="og:image" content="https://aussie-gateway-logistics.web.app/images/og-image.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="images/favicon-48.png" type="image/png" sizes="48x48">
+  <link rel="apple-touch-icon" href="images/apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+  <script type="module" src="js/auth-page.js"></script>
+</head>
+<body data-page="signup">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header id="site-header" class="site-header"></header>
+
+  <main id="main" class="auth-main">
+    <div class="card auth-card">
+      <h1>Create an account</h1>
+      <p class="auth-sub">Every shipment you track is saved to My Shipments automatically.</p>
+
+      <button type="button" class="btn btn-google btn-block" id="google-btn" style="margin-top: 24px">
+        <span data-google-mark></span>Continue with Google
+      </button>
+
+      <div class="auth-divider">or</div>
+
+      <div id="auth-alert" class="form-alert" role="alert" hidden></div>
+
+      <form id="signup-form" class="auth-form" novalidate>
+        <div class="field">
+          <label class="field-label" for="signup-name">Full name</label>
+          <input class="input" id="signup-name" name="fullName" type="text" autocomplete="name" required>
+        </div>
+        <div class="field">
+          <label class="field-label" for="signup-email">Email</label>
+          <input class="input" id="signup-email" name="email" type="email" autocomplete="email" required>
+        </div>
+        <div class="field">
+          <label class="field-label" for="signup-password">Password</label>
+          <div class="password-field">
+            <input class="input" id="signup-password" name="password" type="password" autocomplete="new-password" minlength="8" required aria-describedby="password-hint">
+            <button type="button" class="password-toggle" aria-label="Show password"></button>
+          </div>
+          <p class="field-hint" id="password-hint">At least 8 characters.</p>
+        </div>
+        <div class="field">
+          <label class="field-label" for="signup-confirm">Confirm password</label>
+          <div class="password-field">
+            <input class="input" id="signup-confirm" name="confirmPassword" type="password" autocomplete="new-password" required>
+            <button type="button" class="password-toggle" aria-label="Show password"></button>
+          </div>
+        </div>
+        <button type="submit" class="btn btn-primary btn-lg btn-block">Create account</button>
+      </form>
+
+      <p class="auth-footer">Already have an account? <a class="text-link" id="login-link" href="login.html">Log in</a></p>
+    </div>
+  </main>
+
+  <footer id="site-footer" class="site-footer"></footer>
+</body>
+</html>
