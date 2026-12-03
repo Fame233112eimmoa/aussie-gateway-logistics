@@ -44,7 +44,6 @@ import {
 import { icon, STATUS_ICONS } from './icons.js';
 import { logoHtml } from './layout.js';
 import { authReady, friendlyAuthError, bindPasswordToggles } from './auth.js';
-import { createImageUploader } from './uploader.js';
 import {
   hydrateIcons,
   toast,
@@ -74,7 +73,6 @@ import {
   stageIndex,
   reachedStageIndex,
   statusBadge,
-  cloudinaryUrl,
   wait,
 } from './utils.js';
 
@@ -187,8 +185,6 @@ const drawerState = {
   deleting: false,
 };
 
-let createUploader = null;
-let editUploader = null;
 let editingId = null;
 
 /* ==================================================================
@@ -309,11 +305,6 @@ function shipmentFieldsHtml(p) {
           <p class="field-hint">Shown to customers as DD/MM/YYYY.</p>
         </div>
       </div>
-    </div>
-
-    <div class="form-section">
-      <div class="form-section-title"><h2>Photo <span class="optional" style="font-weight: 400; color: var(--color-text-tertiary)">(optional)</span></h2><p>Shown on the tracking page.</p></div>
-      <div data-uploader></div>
     </div>`;
 }
 
@@ -447,7 +438,6 @@ async function createShipment(values) {
         tx.set(ref, {
           trackingId,
           ...values,
-          imageUrl: values.imageUrl || '',
           currentStatus: STATUS_STAGES[0],
           currentLocation: values.origin,
           createdAt: now,
@@ -474,7 +464,6 @@ function initCreateForm() {
   const submit = form.querySelector('button[type="submit"]');
 
   $('#create-fields').innerHTML = shipmentFieldsHtml('create');
-  createUploader = createImageUploader(form.querySelector('[data-uploader]'), { idPrefix: 'create' });
   clearErrorsOnInput(form);
 
   const eta = form.elements.estimatedDelivery;
@@ -493,7 +482,6 @@ function initCreateForm() {
     setTimeout(() => {
       clearFormErrors(form);
       setFormAlert(alertEl, '');
-      createUploader.reset();
       setDefaults();
       syncCountryFields(form);
     }, 0);
@@ -506,12 +494,8 @@ function initCreateForm() {
     if (!values) return;
 
     try {
-      if (createUploader.isUploading()) {
-        setButtonLoading(submit, true, 'Waiting for photo');
-        await createUploader.whenIdle();
-      }
       setButtonLoading(submit, true, 'Creating shipment');
-      const id = await createShipment({ ...values, imageUrl: createUploader.getUrl() });
+      const id = await createShipment(values);
       form.reset();
       showSuccess(id);
     } catch (error) {
@@ -763,11 +747,13 @@ function buildDrawer(s) {
             <label class="field-label" for="upd-location">Location</label>
             <input class="input" id="upd-location" maxlength="120" value="${escapeHtml(s.currentLocation || '')}" placeholder="Hub, depot or suburb">
             <div class="chips" data-ref="chips">
-              ${NETWORK_NAMES.map((n) => `<button type="button" class="chip" data-hub="${escapeHtml(n)}">${escapeHtml(n)}</button>`).join('')}
+              ${[...new Set([formatPlace(s, { withPostcode: false }), ...NETWORK_NAMES].filter(Boolean))]
+                .map((n) => `<button type="button" class="chip" data-hub="${escapeHtml(n)}">${escapeHtml(n)}</button>`)
+                .join('')}
             </div>
           </div>
           <div class="field">
-            <label class="field-label" for="upd-note">Note <span class="optional">(optional, shown to customers)</span></label>
+            <label class="field-label" for="upd-note">Note <span class="optional">(shown to customers; required for On Hold)</span></label>
             <textarea class="textarea" id="upd-note" rows="2" maxlength="500" placeholder="e.g. Left at front door, or Delayed by weather"></textarea>
           </div>
         </div>
@@ -805,6 +791,7 @@ function buildDrawer(s) {
     setFieldError(location, '');
     syncChips();
   });
+  $('#upd-note', el).addEventListener('input', (event) => setFieldError(event.target, ''));
 
   $('[data-ref="chips"]', el).addEventListener('click', (event) => {
     const chip = event.target.closest('.chip');
@@ -836,7 +823,7 @@ function renderStageButtons(s) {
   const reached = reachedStageIndex(status, drawerState.updates);
   const currentIdx = isHold ? -1 : stageIndex(status);
   const nextIdx = isHold ? reached + 1 : currentIdx + 1;
-  const disabled = drawerState.busy ? 'disabled' : '';
+  const disabled = drawerState.busy || !drawerState.updatesLoaded ? 'disabled' : '';
 
   return STATUS_STAGES.map((stage, i) => {
     let cls = '';
@@ -888,13 +875,12 @@ function updateDrawer() {
     ? `<div class="hold-row"><span>This shipment is on hold. Choose a stage above to resume it.</span></div>`
     : `<div class="hold-row">
          <span>Problem with this shipment? Pause it and tell the customer why in the note.</span>
-         <button type="button" class="btn btn-secondary btn-sm" data-status="${STATUS_ON_HOLD}" ${drawerState.busy ? 'disabled' : ''}>${icon('pause', 16)}Mark On Hold</button>
+         <button type="button" class="btn btn-secondary btn-sm" data-status="${STATUS_ON_HOLD}" ${drawerState.busy || !drawerState.updatesLoaded ? 'disabled' : ''}>${icon('pause', 16)}Mark On Hold</button>
        </div>`;
 
   // Details
   const place = formatPlace(s);
   $('[data-ref="details"]', el).innerHTML = `
-    ${s.imageUrl ? `<img class="detail-image" src="${escapeHtml(cloudinaryUrl(s.imageUrl, 'f_auto,q_auto,w_900'))}" alt="Package photo" loading="lazy">` : ''}
     <dl class="detail-list">
       <div class="span-2"><dt>Description</dt><dd>${escapeHtml(s.description || '')}</dd></div>
       <div><dt>Weight</dt><dd>${escapeHtml(formatWeight(s.weight))}</dd></div>
@@ -938,25 +924,39 @@ function updateDrawer() {
 
 /** One-click status update: shipment fields plus a new updates entry. */
 async function applyStatus(status, button) {
-  if (drawerState.busy) return;
-  const s = currentShipment();
+  if (drawerState.busy || !drawerState.updatesLoaded) return;
+  let s = currentShipment();
   if (!s) return;
 
   const el = drawer();
   const locationInput = $('#upd-location', el);
   const noteInput = $('#upd-note', el);
-  const location = locationInput.value.trim();
+  const location = locationInput.value.trim().replace(/\s+/g, ' ');
   const note = noteInput.value.trim();
 
   if (!location) {
-    setFieldError(locationInput, 'Enter a location or pick a hub.');
+    setFieldError(locationInput, 'Enter a location or pick one below.');
     locationInput.focus();
     return;
   }
 
-  // Ask before moving backwards or changing a delivered shipment.
-  const fromIdx = stageIndex(s.currentStatus);
+  // Customers need to know why a shipment is paused.
+  if (status === STATUS_ON_HOLD && !note) {
+    setFieldError(noteInput, 'Add a short reason. Customers see this note.');
+    noteInput.focus();
+    return;
+  }
+
+  // Same status, same place and nothing new to say: nothing to record.
+  if (status === s.currentStatus && location === (s.currentLocation || '') && !note) {
+    toast(`Already ${status} at ${location}. Change the location or add a note to log a new scan.`);
+    return;
+  }
+
+  // Where the shipment really is in the flow, even while On Hold.
+  const fromIdx = reachedStageIndex(s.currentStatus, drawerState.updates);
   const toIdx = stageIndex(status);
+
   if (s.currentStatus === 'Delivered' && status !== 'Delivered') {
     const ok = await confirmDialog({
       title: 'This shipment is already delivered',
@@ -964,14 +964,26 @@ async function applyStatus(status, button) {
       confirmLabel: `Set to ${status}`,
     });
     if (!ok) return;
-  } else if (fromIdx >= 0 && toIdx >= 0 && toIdx < fromIdx) {
+  } else if (toIdx >= 0 && toIdx < fromIdx) {
     const ok = await confirmDialog({
       title: 'Move back a stage?',
-      message: `This shipment is at ${s.currentStatus}. Set it back to ${status}?`,
+      message: `This shipment has reached ${STATUS_STAGES[fromIdx]}. Set it back to ${status}?`,
+      confirmLabel: `Set to ${status}`,
+    });
+    if (!ok) return;
+  } else if (toIdx > fromIdx + 1) {
+    const skipped = STATUS_STAGES.slice(fromIdx + 1, toIdx).join(', ');
+    const ok = await confirmDialog({
+      title: `Skip ahead to ${status}?`,
+      message: `This skips ${skipped}. The customer's tracking page will jump straight to ${status}.`,
       confirmLabel: `Set to ${status}`,
     });
     if (!ok) return;
   }
+
+  // The shipment may have changed or been deleted while the dialog was open.
+  s = currentShipment();
+  if (!s || drawerState.busy) return;
 
   drawerState.busy = true;
   el.querySelectorAll('[data-status]').forEach((b) => {
@@ -996,12 +1008,14 @@ async function applyStatus(status, button) {
       timestamp: serverTimestamp(),
     });
     await batch.commit();
+    locationInput.value = location;
     noteInput.value = '';
     toast(`${s.id} set to ${status} at ${location}`, { tone: 'success' });
   } catch (error) {
     toast(firestoreError(error), { tone: 'error' });
   } finally {
     drawerState.busy = false;
+    button.classList.remove('is-busy');
     updateDrawer();
   }
 }
@@ -1060,7 +1074,6 @@ function initEditDialog() {
   const submit = form.querySelector('button[type="submit"]');
 
   $('#edit-fields').innerHTML = shipmentFieldsHtml('edit');
-  editUploader = createImageUploader(form.querySelector('[data-uploader]'), { idPrefix: 'edit' });
   clearErrorsOnInput(form);
   bindCountryField(form);
   hydrateIcons(dialog);
@@ -1078,14 +1091,9 @@ function initEditDialog() {
     if (!values || !id) return;
 
     try {
-      if (editUploader.isUploading()) {
-        setButtonLoading(submit, true, 'Waiting for photo');
-        await editUploader.whenIdle();
-      }
       setButtonLoading(submit, true, 'Saving');
       await updateDoc(doc(db, 'shipments', id), {
         ...values,
-        imageUrl: editUploader.getUrl(),
         updatedAt: serverTimestamp(),
       });
       closeDialog(dialog);
@@ -1115,7 +1123,6 @@ function openEdit(id) {
   syncCountryFields(form);
   form.elements.receiverState.value = isHomeCountry(country) ? s.receiverState || '' : '';
   form.elements.receiverRegion.value = isHomeCountry(country) ? '' : s.receiverState || '';
-  editUploader.setUrl(s.imageUrl || '');
   openDialog($('#edit-dialog'));
   form.elements.description.focus();
 }

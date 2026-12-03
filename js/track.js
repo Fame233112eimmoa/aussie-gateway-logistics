@@ -30,7 +30,6 @@ import {
   isValidTrackingId,
   reachedStageIndex,
   statusBadge,
-  cloudinaryUrl,
   prefersReducedMotion,
   wait,
 } from './utils.js';
@@ -56,7 +55,6 @@ const state = {
   knownUpdateIds: new Set(),
   user: null,
   historySaved: false,
-  imageUrl: null,
 };
 
 const refs = {}; // DOM references inside the rendered shell
@@ -168,7 +166,6 @@ function buildShell() {
 
           <div class="summary-hold" data-ref="hold" hidden></div>
         </div>
-        <div class="summary-media" data-ref="media"></div>
       </section>
 
       <section class="card card-pad" aria-labelledby="progress-title">
@@ -198,7 +195,6 @@ function buildShell() {
 
   bindCopyButton(document.getElementById('copy-id'), () => state.id);
   state.rendered = true;
-  state.imageUrl = null;
   state.knownUpdateIds = new Set();
 }
 
@@ -257,21 +253,6 @@ function updateSummary(isFirstRender) {
   } else {
     refs.hold.hidden = true;
     refs.hold.innerHTML = '';
-  }
-
-  // Package image (only re-render when the URL changes)
-  const url = s.imageUrl || '';
-  if (url !== state.imageUrl) {
-    state.imageUrl = url;
-    const placeholder = `<div class="media-placeholder">${icon('image', 28)}<span>No package photo</span></div>`;
-    if (url) {
-      refs.media.innerHTML = `<img src="${escapeHtml(cloudinaryUrl(url, 'f_auto,q_auto,w_700'))}" alt="Photo of package ${escapeHtml(state.id)}" loading="lazy" decoding="async">`;
-      refs.media.querySelector('img').addEventListener('error', () => {
-        refs.media.innerHTML = placeholder;
-      });
-    } else {
-      refs.media.innerHTML = placeholder;
-    }
   }
 }
 

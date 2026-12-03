@@ -1,8 +1,8 @@
 /**
  * Site-wide configuration for Aussie Gateway Logistics.
  *
- * Brand details, contact information, Cloudinary settings and the
- * domain constants (states, hubs, status stages) all live here so they
+ * Brand details, contact information and the domain constants
+ * (states, hubs, status stages) all live here so they
  * can be changed in one place.
  */
 
@@ -30,17 +30,6 @@ export const BRAND = {
   whatsappUrl: 'https://wa.me/61480894297',
 
   supportHours: 'Monday to Friday, 8am to 6pm (Sydney time)',
-};
-
-/* ------------------------------------------------------------------
- * Cloudinary (package images)
- * Images are uploaded straight from the browser using an unsigned
- * upload preset. No API secret is ever used on the client.
- * ------------------------------------------------------------------ */
-export const CLOUDINARY = {
-  cloudName: 'q0vkwsnh',
-  uploadPreset: 'agl_packages',
-  maxFileSizeMb: 10,
 };
 
 /* ------------------------------------------------------------------

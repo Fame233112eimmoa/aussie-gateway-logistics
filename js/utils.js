@@ -289,15 +289,6 @@ export function formatWeight(kg) {
   return `${n.toLocaleString(LOCALE, { maximumFractionDigits: 2 })} kg`;
 }
 
-/**
- * Add a Cloudinary transformation to a delivery URL so images are
- * resized and served in the best format, e.g. "f_auto,q_auto,w_800".
- */
-export function cloudinaryUrl(url, transform = 'f_auto,q_auto,w_800') {
-  if (!url || !url.includes('/upload/')) return url || '';
-  return url.replace('/upload/', `/upload/${transform}/`);
-}
-
 /** Only allow same-site relative redirects such as "dashboard.html". */
 export function safeNextPath(raw, fallback = 'dashboard.html') {
   if (raw && /^[a-z0-9-]+\.html(\?[a-zA-Z0-9=&%_-]*)?$/i.test(raw)) return raw;

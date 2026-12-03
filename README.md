@@ -1,6 +1,6 @@
 # Aussie Gateway Logistics: package tracking website
 
-A package tracking website for Aussie Gateway Logistics (AGL), an Australian-owned, Sydney-based company that ships across Australia and worldwide. It's built with plain HTML, CSS and vanilla JavaScript (ES modules). Firebase provides authentication, the database and hosting. Package photos are stored on Cloudinary.
+A package tracking website for Aussie Gateway Logistics (AGL), an Australian-owned, Sydney-based company that ships across Australia and worldwide. It's built with plain HTML, CSS and vanilla JavaScript (ES modules). Firebase provides authentication, the database and hosting.
 
 - **Customer side:** track a shipment without an account, see live progress, sign up or log in (email or Google), and keep a list of tracked shipments.
 - **Admin side (`/admin`):** create shipments, update their status with one click, edit or delete them, and see an overview.
@@ -26,7 +26,7 @@ admin/index.html      Admin dashboard (Overview, Create, All Shipments)
 css/styles.css        Design tokens (CSS variables) and all customer styles
 css/admin.css         Admin-only styles
 
-js/config.js          Brand name, contact details, Cloudinary, states, hubs, statuses
+js/config.js          Brand name, contact details, states, hubs, statuses
 js/firebase-config.js Firebase setup (exports app, auth, db)
 js/utils.js           Sydney date/time formatting, tracking IDs, validation
 js/ui.js              Toasts, dialogs, copy button, form helpers
@@ -37,7 +37,6 @@ js/auth-page.js       Entry script for login.html and signup.html
 js/home.js            Homepage script
 js/track.js           Tracking page (live updates and the animated stepper)
 js/dashboard.js       My Shipments page
-js/uploader.js        Cloudinary photo uploader (preview and progress)
 js/admin.js           Admin login and admin dashboard
 
 firestore.rules       Database security rules
@@ -201,14 +200,13 @@ On `www.aussiegatewaylogistics.com` the site uses its own domain as Firebase's `
 | The page is blank, or the browser console mentions modules or CORS | You opened the file directly. Use Live Server (step 1). |
 | Google sign-in says it isn't enabled for this web address | Add the address under **Authentication > Settings > Authorised domains**, or use `http://localhost:5500`. |
 | "Access denied" on the admin login | That account has no document in the `admins` collection, or its `role` isn't exactly `admin`. See step 3. |
-| Photo upload fails | Check that the Cloudinary preset `agl_packages` is still set to **Unsigned** in Cloudinary under **Settings > Upload**. |
 
 ---
 
 ## Notes
 
 - **Firebase SDK:** every file imports the modular Web SDK **10.12.2** from the gstatic CDN. If you upgrade, change the version number in every import (search the project for `10.12.2`).
-- **Photos:** images upload straight from the browser to Cloudinary (cloud `q0vkwsnh`) using the unsigned preset `agl_packages`. The returned `secure_url` is saved on the shipment as `imageUrl`. Firebase Storage isn't used.
+- **Package photos:** removed. Tracking shows status, route and history only, like the major carriers. Older shipments may still have an `imageUrl` field; it's ignored.
 - **Dates and times** are always shown in Sydney time (AEST/AEDT), as DD/MM/YYYY with 12-hour times. The estimated delivery date is stored as a plain `YYYY-MM-DD` string so it never shifts between time zones.
 - **Tracking numbers** follow the format `AGL` + 10 digits + `AU` (for example `AGL4829301756AU`). They're generated randomly and checked against Firestore before saving.
 - **Homepage photo:** `images/hero-ship-1800.jpg` and `images/hero-ship-900.jpg` are a container ship photo by Bent Van Aeken from Unsplash (https://unsplash.com/photos/0A7YwYhZhWw), free for commercial use under the Unsplash License. To change it, replace both files and keep the same names.
