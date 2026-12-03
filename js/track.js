@@ -247,7 +247,7 @@ function updateSummary(isFirstRender) {
     const hold = latestUpdateWithStatus(STATUS_ON_HOLD);
     const note = hold?.note
       ? escapeHtml(hold.note)
-      : `We’re resolving an issue with this shipment and will update this page as soon as it’s moving again. For help, call ${escapeHtml(BRAND.phone)}.`;
+      : `We’re resolving an issue with this shipment and will update this page as soon as it’s moving again. For help, <a class="text-link" href="${escapeHtml(BRAND.whatsappUrl)}" target="_blank" rel="noopener">message us on WhatsApp</a>.`;
     refs.hold.innerHTML = `
       <div class="notice notice-hold">
         ${icon('pause', 18)}

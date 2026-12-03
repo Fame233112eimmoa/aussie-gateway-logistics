@@ -26,6 +26,8 @@ export const BRAND = {
 
   // Support inbox.
   supportEmail: 'aussiegatewaylogistics@outlook.com',
+  // WhatsApp chat link for the support number (wa.me takes digits only).
+  whatsappUrl: 'https://wa.me/61480894297',
 
   supportHours: 'Monday to Friday, 8am to 6pm (Sydney time)',
 };

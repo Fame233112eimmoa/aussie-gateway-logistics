@@ -48,7 +48,6 @@ function headerHtml() {
 
 function footerHtml() {
   const year = new Date().getFullYear();
-  const tel = BRAND.phone.replace(/\s/g, '');
   return `
     <div class="container">
       <div class="footer-grid">
@@ -69,7 +68,7 @@ function footerHtml() {
         <div>
           <h2 class="footer-heading">Contact</h2>
           <ul class="footer-contact">
-            <li><a href="tel:${escapeHtml(tel)}">${escapeHtml(BRAND.phone)}</a></li>
+            <li><a href="${escapeHtml(BRAND.whatsappUrl)}" target="_blank" rel="noopener">WhatsApp ${escapeHtml(BRAND.phone)}</a></li>
             <li><a href="mailto:${escapeHtml(BRAND.supportEmail)}">${escapeHtml(BRAND.supportEmail)}</a></li>
             <li>${escapeHtml(BRAND.supportHours)}</li>
           </ul>

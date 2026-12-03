@@ -5,11 +5,13 @@ import { initSiteLayout } from './layout.js';
 import { bindTrackForm, hydrateIcons } from './ui.js';
 import { BRAND } from './config.js';
 
-/** Point the call button at the phone number in config.js. */
+/** Point the contact button at our WhatsApp chat (config.js). */
 function bindServiceActions() {
-  const call = document.getElementById('call-cta');
-  call.href = `tel:${BRAND.phone.replace(/\s/g, '')}`;
-  call.textContent = `Call ${BRAND.phone}`;
+  const chat = document.getElementById('call-cta');
+  chat.href = BRAND.whatsappUrl;
+  chat.target = '_blank';
+  chat.rel = 'noopener';
+  chat.textContent = 'Message us on WhatsApp';
 }
 
 initSiteLayout();
